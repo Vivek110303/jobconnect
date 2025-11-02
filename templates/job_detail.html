@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} - JobConnect{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h1 class="card-title mb-3">{{ job.title }}</h1>
+                    <div class="mb-4">
+                        <p class="mb-2">
+                            <i class="bi bi-building text-primary"></i> <strong>{{ job.company }}</strong>
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-geo-alt text-primary"></i> {{ job.location }}
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-tag text-primary"></i> {{ job.category }}
+                        </p>
+                        {% if job.salary %}
+                        <p class="mb-2">
+                            <i class="bi bi-currency-dollar text-primary"></i> {{ job.salary }}
+                        </p>
+                        {% endif %}
+                        <p class="text-muted small">
+                            <i class="bi bi-calendar"></i> Posted on {{ job.posted_date.strftime('%B %d, %Y') }}
+                        </p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h4>Job Description</h4>
+                    <div class="job-description mb-4">
+                        {{ job.description|replace('\n', '<br>')|safe }}
+                    </div>
+                    
+                    <h4>Skills Required</h4>
+                    <div class="mb-4">
+                        {{ job.skills_required|replace('\n', '<br>')|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'candidate' %}
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            {% if has_applied %}
+                                <div class="alert alert-info">
+                                    <i class="bi bi-check-circle"></i> You have already applied for this job!
+                                </div>
+                                <a href="{{ url_for('candidate_dashboard') }}" class="btn btn-outline-primary w-100">
+                                    View My Applications
+                                </a>
+                            {% else %}
+                                <h5 class="card-title mb-3">Apply for this Job</h5>
+                                <form method="POST" action="{{ url_for('apply_job', job_id=job.id) }}" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label for="cover_letter" class="form-label">Cover Letter</label>
+                                        <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5" 
+                                                  placeholder="Tell us why you're a great fit for this position..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="resume" class="form-label">Resume (PDF, DOC, DOCX)</label>
+                                        <input type="file" class="form-control" id="resume" name="resume" 
+                                               accept=".pdf,.doc,.docx">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-send"></i> Submit Application
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Interested in this job?</h5>
+                        <p class="text-muted">Login or create an account to apply</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary w-100 mb-2">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary w-100">Register</a>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Job Summary</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-building"></i> <strong>Company:</strong> {{ job.company }}</li>
+                        <li class="mb-2"><i class="bi bi-geo-alt"></i> <strong>Location:</strong> {{ job.location }}</li>
+                        <li class="mb-2"><i class="bi bi-tag"></i> <strong>Category:</strong> {{ job.category }}</li>
+                        {% if job.salary %}
+                        <li class="mb-2"><i class="bi bi-currency-dollar"></i> <strong>Salary:</strong> {{ job.salary }}</li>
+                        {% endif %}
+                        <li><i class="bi bi-calendar"></i> <strong>Posted:</strong> {{ job.posted_date.strftime('%B %d, %Y') }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

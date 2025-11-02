@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Job - JobConnect{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-pencil"></i> Edit Job Posting</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('edit_job', job_id=job.id) }}">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Job Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="title" name="title" value="{{ job.title }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="company" class="form-label">Company Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="company" name="company" value="{{ job.company }}" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="location" name="location" value="{{ job.location }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="Full-time" {% if job.category == 'Full-time' %}selected{% endif %}>Full-time</option>
+                                    <option value="Part-time" {% if job.category == 'Part-time' %}selected{% endif %}>Part-time</option>
+                                    <option value="Contract" {% if job.category == 'Contract' %}selected{% endif %}>Contract</option>
+                                    <option value="Freelance" {% if job.category == 'Freelance' %}selected{% endif %}>Freelance</option>
+                                    <option value="Remote" {% if job.category == 'Remote' %}selected{% endif %}>Remote</option>
+                                    <option value="Technology" {% if job.category == 'Technology' %}selected{% endif %}>Technology</option>
+                                    <option value="Healthcare" {% if job.category == 'Healthcare' %}selected{% endif %}>Healthcare</option>
+                                    <option value="Finance" {% if job.category == 'Finance' %}selected{% endif %}>Finance</option>
+                                    <option value="Education" {% if job.category == 'Education' %}selected{% endif %}>Education</option>
+                                    <option value="Marketing" {% if job.category == 'Marketing' %}selected{% endif %}>Marketing</option>
+                                    <option value="Sales" {% if job.category == 'Sales' %}selected{% endif %}>Sales</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="salary" class="form-label">Salary (Optional)</label>
+                            <input type="text" class="form-control" id="salary" name="salary" value="{{ job.salary or '' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Job Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="8" required>{{ job.description }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="skills_required" class="form-label">Skills Required <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="skills_required" name="skills_required" rows="4" required>{{ job.skills_required }}</textarea>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('employer_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Update Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="alert alert-info mt-3">
+                <i class="bi bi-info-circle"></i> Your job posting will need admin re-approval after editing.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

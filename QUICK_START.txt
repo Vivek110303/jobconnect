@@ -1,0 +1,83 @@
+═══════════════════════════════════════════════════════════════
+   JOBCONNECT - QUICK START GUIDE (VSCode)
+═══════════════════════════════════════════════════════════════
+
+📍 LOCATION: /Users/madhakvivek/Documents/Python Project
+
+═══════════════════════════════════════════════════════════════
+STEP 1: OPEN IN VSCODE
+═══════════════════════════════════════════════════════════════
+1. Open VSCode
+2. File → Open Folder
+3. Navigate to: /Users/madhakvivek/Documents/Python Project
+4. Click "Open"
+
+═══════════════════════════════════════════════════════════════
+STEP 2: OPEN TERMINAL
+═══════════════════════════════════════════════════════════════
+Press: Ctrl+`  (or Cmd+` on Mac)
+   OR
+Menu: Terminal → New Terminal
+
+═══════════════════════════════════════════════════════════════
+STEP 3: CREATE VIRTUAL ENVIRONMENT
+═══════════════════════════════════════════════════════════════
+In terminal, type:
+   python3 -m venv venv
+
+Then activate it:
+   macOS/Linux:  source venv/bin/activate
+   Windows:      venv\Scripts\activate
+
+You should see (venv) in your terminal prompt.
+
+═══════════════════════════════════════════════════════════════
+STEP 4: INSTALL DEPENDENCIES
+═══════════════════════════════════════════════════════════════
+   pip install -r requirements.txt
+
+═══════════════════════════════════════════════════════════════
+STEP 5: RUN THE APPLICATION
+═══════════════════════════════════════════════════════════════
+   python app.py
+
+You should see:
+   * Running on http://127.0.0.1:5000
+
+═══════════════════════════════════════════════════════════════
+STEP 6: OPEN IN BROWSER
+═══════════════════════════════════════════════════════════════
+Open browser and go to:
+   http://localhost:5000
+
+═══════════════════════════════════════════════════════════════
+STEP 7: TEST LOGIN
+═══════════════════════════════════════════════════════════════
+Admin Credentials:
+   Email:    admin@jobconnect.com
+   Password: admin123
+
+═══════════════════════════════════════════════════════════════
+TO STOP THE SERVER
+═══════════════════════════════════════════════════════════════
+Press: Ctrl+C  in the terminal
+
+═══════════════════════════════════════════════════════════════
+TO RUN AGAIN LATER
+═══════════════════════════════════════════════════════════════
+1. Open terminal in VSCode
+2. Activate: source venv/bin/activate
+3. Run: python app.py
+
+═══════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+If "python" doesn't work, try "python3"
+If port 5000 is busy, edit app.py last line to: port=5001
+Make sure (venv) appears in terminal before running
+
+═══════════════════════════════════════════════════════════════
+For detailed instructions, see: VSCODE_SETUP.md
+═══════════════════════════════════════════════════════════════
+
+
